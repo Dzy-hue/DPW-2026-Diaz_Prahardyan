@@ -22,6 +22,7 @@ unset($_SESSION['flash']);
                 <?php endif; ?>
 
                 <form action="proses_register.php" method="POST">
+                    <?php echo csrf_field(); ?>
                     <p>
                         <label for="nama">Nama Lengkap</label>
                         <input type="text" id="nama" name="nama" required autocomplete="name">

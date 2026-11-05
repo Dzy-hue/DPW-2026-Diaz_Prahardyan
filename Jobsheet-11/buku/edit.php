@@ -35,6 +35,7 @@ if (!$buku) {
             <?php endif; ?>
 
             <form id="form-edit" method="post" action="proses_edit.php">
+                <?php echo csrf_field(); ?>
                 <input type="hidden" name="id" value="<?php echo $buku['id']; ?>">
                 <p>
                     <label for="judul">Judul Buku</label>

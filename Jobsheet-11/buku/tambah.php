@@ -17,6 +17,7 @@ unset($_SESSION['flash']);
                 <?php endif; ?>         
 
                 <form id="form-tambah" method="post" action="proses_tambah.php">
+                      <?php echo csrf_field(); ?>
                       <p>
                         <label for="judul">Judul Buku</label>
                         <input type="text" id="judul" name="judul" required>

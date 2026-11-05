@@ -3,7 +3,10 @@ session_start();
 
 require_once __DIR__ . '/../includes/auth.php';
 wajib_petugas();
+require __DIR__ . '/../includes/csrf.php';
 require __DIR__ . '/../includes/koneksi.php';
+
+csrf_verify();
 
 // 1. Menangkap data dari $_POST
 $nama = trim($_POST['nama'] ?? '');

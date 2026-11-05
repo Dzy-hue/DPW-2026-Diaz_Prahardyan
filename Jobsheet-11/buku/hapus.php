@@ -3,6 +3,7 @@ session_start();
 
 require_once __DIR__ . '/../includes/auth.php';
 wajib_petugas();
+require __DIR__ . '/../includes/csrf.php';
 require __DIR__ . '/../includes/koneksi.php';
 
 // Sengaja hanya menerima post (bukan get) agar penghapusan tidak bisa
@@ -11,6 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: list.php');
     exit;
 }
+
+csrf_verify();
 
 $id = $_POST['id'] ?? null;
 if ($id) {

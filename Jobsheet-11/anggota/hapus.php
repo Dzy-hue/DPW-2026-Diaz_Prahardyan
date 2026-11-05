@@ -3,6 +3,7 @@ session_start();
 
 require_once __DIR__ . '/../includes/auth.php';
 wajib_petugas();
+require __DIR__ . '/../includes/csrf.php';
 
 if ($_SESSION['role'] !== 'admin') {
     $_SESSION['flash'] = [
@@ -21,6 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: list.php');
     exit;
 }
+
+csrf_verify();
 
 $id = $_POST['id'] ?? null;
 if ($id) {
