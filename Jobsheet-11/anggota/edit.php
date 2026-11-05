@@ -36,7 +36,7 @@ if (!$anggota) {
 
             <form id="form-edit" method="post" action="proses_edit.php">
                 <?php echo csrf_field(); ?>
-                <input type="hidden" name="id" value="<?php echo $anggota['id']; ?>">
+                <input type="hidden" name="id" value="<?php echo (int) $anggota['id']; ?>">
                 <p>
                     <label for="nama">Nama</label>
                     <input type="text" id="nama" name="nama" value="<?php echo e($anggota['nama']); ?>" required>
