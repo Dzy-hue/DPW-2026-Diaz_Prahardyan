@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // kode untuk mengarahkan pengguna ke beranda sesuai peran mereka
 if (isset($_SESSION['user_id'])) {
-    if ($_SESSION['role'] === 'petugas') {
+    if (in_array($_SESSION['role'] ?? '', ['petugas', 'admin'], true)) {
         header('Location: ../dashboard_petugas.php');
     } else {
         header('Location: ../index.php');
@@ -24,7 +24,7 @@ unset($_SESSION['flash']);
 
             <article>
                 <?php if ($flash): ?>
-                    <p class="flash flash-<?php echo $flash['type']; ?>"><?php echo $flash['pesan']; ?></p>
+                    <p class="flash flash-<?php echo e($flash['type']); ?>"><?php echo e($flash['pesan']); ?></p>
                 <?php endif; ?>
 
                 <form method="POST" action="proses_login.php">

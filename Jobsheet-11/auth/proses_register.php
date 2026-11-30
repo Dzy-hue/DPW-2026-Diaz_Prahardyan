@@ -63,9 +63,11 @@ try {
     header('Location: login.php');
     exit;
 } catch (PDOException $e) {
+    error_log('Database error in proses_register.php: ' . $e->getMessage());
+
     $_SESSION['flash'] = [
         'type' => 'error',
-        'pesan' => 'Terjadi kesalahan sistem: ' . $e->getMessage()
+        'pesan' => 'Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.'
     ];
     header('Location: register.php');
     exit;

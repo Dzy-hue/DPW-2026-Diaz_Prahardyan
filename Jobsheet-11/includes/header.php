@@ -19,6 +19,20 @@ $__jobsheetRoot = dirname(__DIR__);
 $__scriptDir = dirname($_SERVER['SCRIPT_FILENAME']);
 $__rel = ltrim(str_replace('\\', '/', substr($__scriptDir, strlen($__jobsheetRoot))), '/');
 $base = $__rel === '' ? '' : str_repeat('../', substr_count($__rel, '/') + 1);
+// Menyusun dan menguji Content-Security-Policy (CSP) sebagai 
+// lapisan pertahanan tambahan terhadap XSS di SIMPUS-Mini.
+$csp = implode('; ', [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "img-src 'self' data:",
+    "connect-src 'self'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'"
+]);
+header("Content-Security-Policy: " . $csp);
 ?>
 <!DOCTYPE html>
 <html lang="id">

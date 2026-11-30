@@ -51,8 +51,15 @@ try {
         $_SESSION['role']    = $user['role']; 
 
         if (isset($_POST['remember']) && $_POST['remember'] === '1') {
-            // Membuat cookie bernama 'simpus_token' yang bertahan 30 hari (86400 detik * 30)
-            setcookie('simpus_token', $user['username'], time() + (86400 * 30), "/"); 
+            $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+
+            setcookie('simpus_token', $user['username'], [
+                'expires'  => time() + (86400 * 30),
+                'path'     => '/',
+                'secure'   => $isHttps,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
         }
         
         // Percabangan otomatis berdasarkan peran (Sesuai Wireframe)
@@ -79,11 +86,12 @@ try {
         header('Location: login.php');
         exit;
     }
-
 } catch (PDOException $e) {
+    error_log('Database error in proses_login.php: ' . $e->getMessage());
+
     $_SESSION['flash'] = [
         'type' => 'error',
-        'pesan' => 'Terjadi kesalahan sistem: ' . $e->getMessage()
+        'pesan' => 'Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.'
     ];
     header('Location: login.php');
     exit;

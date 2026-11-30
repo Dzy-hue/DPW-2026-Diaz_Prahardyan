@@ -8,14 +8,14 @@ $page_title = "Dashboard Petugas";
 include __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/koneksi.php';
 
-$totalBuku = $pdo->query("SELECT COUNT(*) FROM buku WHERE is_active = TRUE")->fetchColumn();
-$totalAnggota = $pdo->query("SELECT COUNT(*) FROM anggota WHERE is_active = TRUE")->fetchColumn();
+(int) $totalBuku = $pdo->query("SELECT COUNT(*) FROM buku WHERE is_active = TRUE")->fetchColumn();
+(int) $totalAnggota = $pdo->query("SELECT COUNT(*) FROM anggota WHERE is_active = TRUE")->fetchColumn();
 ?>
     <article>
         <section>
             <h2>Dashboard Admin Perpustakaan</h2>
             <p class="flash flash-success">
-                Selamat datang kembali, <strong><?php echo htmlspecialchars($_SESSION['nama']); ?></strong>! Anda masuk sebagai Petugas/Admin.
+                Selamat datang kembali, <strong><?php echo e($_SESSION['nama'] ?? ''); ?></strong>! Anda masuk sebagai Petugas/Admin.
             </p>
             
             <p>Ini adalah pusat kendali utama. Dari sini Anda memiliki hak akses penuh (kecuali fitur hapus dan edit anggota) untuk mengelola data buku, data anggota, serta memproses transaksi peminjaman dan pengembalian.</p>
@@ -24,11 +24,11 @@ $totalAnggota = $pdo->query("SELECT COUNT(*) FROM anggota WHERE is_active = TRUE
                 <div class="stats-grid">
                     <article class="stat-card">
                         <h3>Total Buku</h3>
-                        <p><?php echo $totalBuku; ?></p>
+                        <p><?php echo (int) $totalBuku; ?></p>
                     </article>
                     <article class="stat-card">
                         <h3>Total Anggota</h3>
-                        <p><?php echo $totalAnggota; ?></p>
+                        <p><?php echo (int) $totalAnggota; ?></p>
                     </article>
                     <article class="stat-card">
                         <h3>Sedang Dipinjam</h3>

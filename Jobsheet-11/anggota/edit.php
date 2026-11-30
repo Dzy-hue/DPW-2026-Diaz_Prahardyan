@@ -31,7 +31,7 @@ if (!$anggota) {
             <h2>Edit Anggota</h2>
 
             <?php if ($flash): ?>
-                <p class="flash flash-<?php echo $flash['type']; ?>"><?php echo $flash['pesan']; ?></p>
+                <p class="flash flash-<?php echo e($flash['type']); ?>"><?php echo e($flash['pesan']); ?></p>
             <?php endif; ?>
 
             <form id="form-edit" method="post" action="proses_edit.php">
@@ -43,7 +43,7 @@ if (!$anggota) {
                 </p>
                 <p>
                     <label for="no_anggota">No. Anggota</label>
-                    <input type="text" id="no_anggota" name="no_anggota" value="<?php echo $anggota['no_anggota']; ?>" required>
+                    <input type="text" id="no_anggota" name="no_anggota" value="<?php echo e($anggota['no_anggota']); ?>" required>
                 </p>
                 <p>
                     <label for="alamat">Alamat</label>
@@ -51,7 +51,7 @@ if (!$anggota) {
                 </p>
                 <p>
                     <label for="no_hp">No. HP</label>
-                    <input type="text" id="no_hp" name="no_hp" value="<?php echo $anggota['no_hp']; ?>" required>
+                    <input type="text" id="no_hp" name="no_hp" value="<?php echo e($anggota['no_hp']); ?>" required>
                 </p>
                 <p style="margin-top: 15px;">
                     <button type="submit" class="btn-simpan-perubahan">Simpan Perubahan</button>

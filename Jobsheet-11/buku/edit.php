@@ -31,7 +31,7 @@ if (!$buku) {
             <h2>Edit Buku</h2>
 
             <?php if ($flash): ?>
-                <p class="flash flash-<?php echo $flash['type']; ?>"><?php echo $flash['pesan']; ?></p>
+                <p class="flash flash-<?php echo e($flash['type']); ?>"><?php echo e($flash['pesan']); ?></p>
             <?php endif; ?>
 
             <form id="form-edit" method="post" action="proses_edit.php">
@@ -56,15 +56,15 @@ if (!$buku) {
                 </p>
                 <p>
                     <label for="tahun">Tahun Terbit</label>
-                    <input type="number" id="tahun" name="tahun" min="1900" max="2026" value="<?php echo $buku['tahun']; ?>" required>
+                    <input type="number" id="tahun" name="tahun" min="1900" max="2026" value="<?php echo (int) $buku['tahun']; ?>" required>
                 </p>
                 <p>
                     <label for="isbn">ISBN</label>
-                    <input type="text" id="isbn" name="isbn" value="<?php echo $buku['isbn'] ?? ''; ?>">
+                    <input type="text" id="isbn" name="isbn" value="<?php echo e($buku['isbn'] ?? ''); ?>">
                 </p>
                 <p>
                     <label for="stok">Stok</label>
-                    <input type="number" id="stok" name="stok" min="0" value="<?php echo $buku['stok']; ?>" required>
+                    <input type="number" id="stok" name="stok" min="0" value="<?php echo (int) $buku['stok']; ?>" required>
                 </p>
                 <p style="margin-top: 15px;">
                     <button type="submit" class="btn-simpan-perubahan">Simpan Perubahan</button>

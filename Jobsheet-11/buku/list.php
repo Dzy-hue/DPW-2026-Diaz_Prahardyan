@@ -39,7 +39,7 @@ $is_admin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
                 <h2>Daftar Buku</h2>
 
                 <?php if ($flash): ?>
-                    <p class="flash flash-<?php echo $flash['type']; ?>"><?php echo $flash['pesan']; ?></p>
+                    <p class="flash flash-<?php echo e($flash['type']); ?>"><?php echo e($flash['pesan']); ?></p>
                 <?php endif; ?>
 
                 <div class="search-box">
@@ -80,16 +80,16 @@ $is_admin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
                              <tr>
                                 <td><?php echo e($buku['judul']); ?></td>
                                 <td><?php echo e($buku['pengarang']); ?></td>
-                                <td><?php echo $buku['kategori']; ?></td>
+                                <td><?php echo e($buku['kategori']); ?></td>
                                 <td><?php echo $buku['tahun']; ?></td>
                                 <td><?php echo $buku['stok']; ?></td>
-                                <td><?php echo date('d M Y, H:i', strtotime(e($buku['tanggal_ditambahkan']))); ?></td>
+                                <td><?php echo e(date('d M Y, H:i', strtotime((string) $buku['tanggal_ditambahkan']))); ?></td>
                                 <?php if ($is_petugas || $is_admin): ?>
                                     <td>
-                                        <a href="edit.php?id=<?php echo e($buku['id']); ?>" class="btn-edit">Edit</a>
+                                        <a href="edit.php?id=<?php echo e((int) $buku['id']); ?>" class="btn-edit">Edit</a>
 
                                         <form class="form-hapus" method="post" action="hapus.php" style="display: inline-block;">
-                                            <input type="hidden" name="id" value="<?php echo e($buku['id']); ?>">
+                                            <input type="hidden" name="id" value="<?php echo e((int) $buku['id']); ?>">
                                             <button type="submit" class="btn-hapus">Hapus</button>
                                         </form>
                                     </td>

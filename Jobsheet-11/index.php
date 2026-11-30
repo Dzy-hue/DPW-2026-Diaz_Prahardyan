@@ -3,8 +3,8 @@ $page_title = "Beranda";
 include __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/koneksi.php';
 
-$totalBuku = $pdo->query("SELECT COUNT(*) FROM buku WHERE is_active = TRUE")->fetchColumn();
-$totalAnggota = $pdo->query("SELECT COUNT(*) FROM anggota WHERE is_active = TRUE")->fetchColumn();
+(int) $totalBuku = $pdo->query("SELECT COUNT(*) FROM buku WHERE is_active = TRUE")->fetchColumn();
+(int) $totalAnggota = $pdo->query("SELECT COUNT(*) FROM anggota WHERE is_active = TRUE")->fetchColumn();
 ?>
         <section>
             <h2>Selamat Datang di Sistem Perpustakaan Mini</h2>
@@ -16,11 +16,11 @@ $totalAnggota = $pdo->query("SELECT COUNT(*) FROM anggota WHERE is_active = TRUE
             <div class="stats-grid">
                 <article class="stat-card">
                     <h3>Total Buku</h3>
-                    <p><?php echo $totalBuku; ?></p>
+                    <p><?php echo (int) $totalBuku; ?></p>
                 </article>
                 <article class="stat-card">
                     <h3>Total Anggota</h3>
-                    <p><?php echo $totalAnggota; ?></p>
+                    <p><?php echo (int) $totalAnggota; ?></p>
                 </article>
             </div>
         </section>

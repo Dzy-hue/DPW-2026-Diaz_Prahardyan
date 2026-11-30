@@ -18,7 +18,7 @@ unset($_SESSION['flash']);
                 
             <article>
                 <?php if ($flash): ?>
-                        <p class="flash flash-<?php echo $flash['type']; ?>"><?php echo $flash['pesan']; ?></p>
+                        <p class="flash flash-<?php echo e($flash['type']); ?>"><?php echo e($flash['pesan']); ?></p>
                 <?php endif; ?>
 
                 <form action="proses_register.php" method="POST">

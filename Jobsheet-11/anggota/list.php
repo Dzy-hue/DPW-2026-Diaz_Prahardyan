@@ -39,7 +39,7 @@ $is_admin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
                 <h2>Daftar Anggota</h2>
 
                 <?php if ($flash): ?>
-                    <p class="flash flash-<?php echo $flash['type']; ?>"><?php echo $flash['pesan']; ?></p>
+                    <p class="flash flash-<?php echo e($flash['type']); ?>"><?php echo e($flash['pesan']); ?></p>
                 <?php endif; ?>
 
                 <div class="search-box">
@@ -76,16 +76,16 @@ $is_admin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
                     <?php else: ?>
                         <?php foreach ($daftarAnggota as $anggota): ?>
                         <tr>
-                            <td><?php echo $anggota['no_anggota']; ?></td>
+                            <td><?php echo e($anggota['no_anggota']); ?></td>
                             <td><?php echo e($anggota['nama']); ?></td>
                             <td><?php echo e($anggota['alamat']); ?></td>
-                            <td><?php echo $anggota['no_hp']; ?></td>
+                            <td><?php echo e($anggota['no_hp']); ?></td>
                             <?php if ($is_admin): ?>
                                 <td>
-                                    <a href="edit.php?id=<?php echo e($anggota['id']); ?>" class="btn-edit">Edit</a>
+                                    <a href="edit.php?id=<?php echo e((int) $anggota['id']); ?>" class="btn-edit">Edit</a>
 
                                     <form class="form-hapus" method="post" action="hapus.php" style="display: inline-block;">
-                                        <input type="hidden" name="id" value="<?php echo e($anggota['id']); ?>">
+                                        <input type="hidden" name="id" value="<?php echo e((int) $anggota['id']); ?>">
                                         <button type="submit" class="btn-hapus">Hapus</button>
                                     </form>
                                 </td>

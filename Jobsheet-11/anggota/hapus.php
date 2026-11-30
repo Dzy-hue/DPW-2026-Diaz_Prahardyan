@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 csrf_verify();
 
-$id = $_POST['id'] ?? null;
+$id = (int) ($_POST['id'] ?? null);
 if ($id) {
     $stmt = $pdo->prepare("UPDATE anggota SET is_active = FALSE WHERE id = :id");
     $stmt->execute(['id' => $id]);

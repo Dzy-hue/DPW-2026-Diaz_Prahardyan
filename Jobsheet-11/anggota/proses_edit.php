@@ -9,7 +9,7 @@ require __DIR__ . '/../includes/koneksi.php';
 csrf_verify();
 
 // 1. Menangkap data dari $_POST
-$id = $_POST['id'] ?? null;
+$id = (int) ($_POST['id'] ?? null);
 $nama = trim($_POST['nama'] ?? '');
 $noAnggota = trim($_POST['no_anggota'] ?? '');
 $alamat = $_POST['alamat'] ?? '';
